@@ -1,0 +1,15 @@
+{
+  "geode": "6.2.1",
+  "gd": { "android": "2.2091" },
+  "version": "v0.1.0",
+  "id": "studio.render-studio",
+  "name": "Render Studio",
+  "developer": "RenderStudio",
+  "description": "Rekam gameplay ke MP4 dengan encoder hardware Android.",
+  "settings": {
+    "height": { "type": "int", "name": "Tinggi video (px)", "default": 720, "one-of": [720, 1080, 1440, 2160, 4320] },
+    "fps": { "type": "int", "name": "FPS", "default": 60, "one-of": [30, 60, 90, 120] },
+    "bitrate": { "type": "int", "name": "Bitrate (Mbps)", "default": 12, "min": 2, "max": 120 },
+    "hevc": { "type": "bool", "name": "Pakai H.265", "default": false }
+  }
+}
