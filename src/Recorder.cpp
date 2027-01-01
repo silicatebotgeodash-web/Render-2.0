@@ -1,5 +1,4 @@
 #include <Geode/Geode.hpp>
-#include <Geode/utils/string.hpp>
 #include <GLES2/gl2.h>
 #include <EGL/egl.h>
 #include <media/NdkMediaCodec.h>
@@ -59,7 +58,7 @@ bool Recorder::start(std::string& message) {
         return false;
     }
 
-    m_path = utils::string::pathToString(mod->getSaveDir() / fmt::format("render-{}.mp4", std::time(nullptr)));
+    m_path = (mod->getSaveDir() / fmt::format("render-{}.mp4", std::time(nullptr))).string();
     m_fd = open(m_path.c_str(), O_CREAT | O_TRUNC | O_RDWR, 0644);
     if (m_fd >= 0) m_muxer = AMediaMuxer_new(m_fd, AMEDIAMUXER_OUTPUT_FORMAT_MPEG_4);
     if (!m_muxer) { release(); message = "File video tidak bisa dibuat."; return false; }
